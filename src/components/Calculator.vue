@@ -182,24 +182,80 @@ onUnmounted(() => {
 .calculator {
   display: flex;
   flex-direction: column;
+  max-width: 340px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px;
+  gap: 16px;
+  background: #f3f3f3;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  font-family: "Segoe UI", system-ui, sans-serif;
 }
 
 .display {
   min-height: 60px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 8px 16px;
+  font-size: 40px;
+  font-weight: 500;
+  color: #1a1a1a;
 }
 
 .keys {
   display: flex;
   flex-direction: column;
+  gap: 8px;
 }
 
 .memory-row {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
 }
 
 .key-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+button {
+  border: none;
+  border-radius: 6px;
+  padding: 12px 0;
+  font-size: 16px;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.memory-row button,
+.key-row button {
+  background: #e6e6e6;
+  color: #1a1a1a;
+}
+
+.key-row:nth-child(4) button:nth-child(-n+3),
+.key-row:nth-child(5) button:nth-child(-n+3),
+.key-row:nth-child(6) button:nth-child(-n+3),
+.key-row:nth-child(7) button:nth-child(2) {
+  background: #ffffff;
+}
+
+.key-row:last-child button:last-child {
+  background: #0067c0;
+  color: #ffffff;
+}
+
+.memory-row button:hover,
+.key-row button:hover {
+  filter: brightness(0.9);
+}
+
+.memory-row button:active,
+.key-row button:active {
+  transform: scale(0.95);
 }
 </style>
