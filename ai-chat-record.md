@@ -203,3 +203,26 @@ template、css 不变，增量修改 script。
 MS、基础输入清除功能正常（其余分支未改动）✓
 template、css 未改动 ✓
 【step9 MR 读取内存完成】
+
+
+任务10：
+template、css 不变，增量修改 script。
+只新增 MC：清空内存变量。
+M+、M- 暂时不实现。
+
+【自检】
+自检清单：
+1. 点击 MC，内存变量清空；
+2. 再点 MR 不会读到旧值；
+3. MS、MR、基础输入清除功能正常；
+4. template、css 未改动。
+自检全部通过后，输出：【step10 MC 清空内存完成】
+
+任务10输出：
+自检清单：
+
+点击 MC 清空内存变量（memory.value = null）✓
+再点 MR 读到 0（memory.value ?? 0 回退），不会读到旧值 ✓
+MS、MR、基础输入清除功能正常（其余分支未改动）✓
+template、css 未改动 ✓
+【step10 MC 清空内存完成】
