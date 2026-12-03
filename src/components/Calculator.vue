@@ -102,6 +102,12 @@ function onKeyClick(e) {
     memory.value = (memory.value ?? 0) + (Number(display.value) || 0)
   } else if (text === 'M-') {
     memory.value = (memory.value ?? 0) - (Number(display.value) || 0)
+  } else if (text === '+/-') {
+    if (display.value.startsWith('-')) {
+      display.value = display.value.slice(1)
+    } else if (display.value !== '0' && display.value !== '') {
+      display.value = '-' + display.value
+    }
   } else if (['+', '−', '×', '÷'].includes(text)) {
     previous.value = Number(display.value) || 0
     operator.value = text
