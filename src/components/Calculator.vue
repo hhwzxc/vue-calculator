@@ -62,9 +62,11 @@ function onKeyClick(e) {
   const text = target.textContent.trim()
 
   if (/^[0-9]$/.test(text)) {
-    display.value += text
+    display.value = display.value === '0' ? text : display.value + text
   } else if (text === '.' && !display.value.includes('.')) {
     display.value += '.'
+  } else if (text === 'C') {
+    display.value = '0'
   } else {
     return
   }
