@@ -50,3 +50,15 @@ grid 行列划分正确：.memory-row 为 repeat(5, 1fr)，.key-row 为 repeat(4
 原有 template、css 未改动 ✓
 未提前实现小数点、C、CE、退格、运算、内存等功能 ✓
 【step3 数字输入逻辑完成】
+
+任务3：读取 Calculator.vue。template、css 完全不动，只修改 script setup。
+只实现：点击 0~9，数字输出到显示屏。使用事件委托。
+暂不实现小数点、C、CE、退格、运算、内存。
+
+【自检】
+自检清单：
+1. 点击 0–9 可以正常追加到显示屏；
+2. 其他按钮点击无报错；
+3. 原有 template、css 没有被改动；
+4. 没有提前实现其他功能。
+自检全部通过后，输出：【step3 数字输入逻辑完成】
