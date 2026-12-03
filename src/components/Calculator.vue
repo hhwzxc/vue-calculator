@@ -74,6 +74,11 @@ function onKeyClick(e) {
     operator.value = null
   } else if (text === 'CE') {
     display.value = '0'
+  } else if (text === '⌫') {
+    display.value = display.value.slice(0, -1)
+    if (display.value === '') {
+      display.value = '0'
+    }
   } else {
     return
   }
