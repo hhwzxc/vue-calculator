@@ -57,9 +57,14 @@ const previous = ref(null)
 const operator = ref(null)
 const memory = ref(null)
 const waiting = ref(false)
+const MAX_DIGITS = 12
 
 let displayEl = null
 let keysEl = null
+
+function digitCount(s) {
+  return s.replace(/[^0-9]/g, '').length
+}
 
 function onKeyClick(e) {
   const target = e.target
@@ -70,8 +75,10 @@ function onKeyClick(e) {
     if (waiting.value) {
       display.value = text
       waiting.value = false
-    } else {
-      display.value = display.value === '0' ? text : display.value + text
+    } else if (display.value === '0') {
+      display.value = text
+    } else if (digitCount(display.value) < MAX_DIGITS) {
+      display.value += text
     }
   } else if (text === '.') {
     if (waiting.value) {
@@ -141,7 +148,14 @@ function onKeyClick(e) {
           result = a / b
           break
       }
-      display.value = isFinite(result) ? String(Math.round(result * 1e10) / 1e10) : '错误'
+      let formatted = '错误'
+      if (isFinite(result)) {
+        formatted = String(Math.round(result * 1e10) / 1e10)
+        if (digitCount(formatted) > MAX_DIGITS) {
+          formatted = '错误'
+        }
+      }
+      display.value = formatted
       previous.value = null
       operator.value = null
       waiting.value = true
