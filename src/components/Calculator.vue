@@ -111,7 +111,8 @@ function onKeyClick(e) {
   } else if (text === '%') {
     display.value = String((Number(display.value) || 0) / 100)
   } else if (text === '1/x') {
-    display.value = String(Math.round((1 / Number(display.value)) * 1e10) / 1e10)
+    const n = Number(display.value)
+    display.value = n === 0 ? '错误' : String(Math.round((1 / n) * 1e10) / 1e10)
   } else if (text === 'x²') {
     display.value = String(Math.round((Number(display.value) ** 2) * 1e10) / 1e10)
   } else if (text === '²√x') {
@@ -139,7 +140,7 @@ function onKeyClick(e) {
           result = a / b
           break
       }
-      display.value = isFinite(result) ? String(Math.round(result * 1e10) / 1e10) : 'Error'
+      display.value = isFinite(result) ? String(Math.round(result * 1e10) / 1e10) : '错误'
       previous.value = null
       operator.value = null
       waiting.value = true
