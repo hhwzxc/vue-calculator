@@ -82,6 +82,8 @@ function onKeyClick(e) {
     }
   } else if (text === 'MS') {
     memory.value = Number(display.value) || 0
+  } else if (text === 'MR') {
+    display.value = String(memory.value ?? 0)
   } else {
     return
   }
