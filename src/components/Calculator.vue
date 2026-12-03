@@ -72,7 +72,7 @@ function onKeyClick(e) {
   const text = target.textContent.trim()
 
   if (/^[0-9]$/.test(text)) {
-    if (waiting.value) {
+    if (waiting.value || display.value === '错误') {
       display.value = text
       waiting.value = false
     } else if (display.value === '0') {
@@ -81,7 +81,7 @@ function onKeyClick(e) {
       display.value += text
     }
   } else if (text === '.') {
-    if (waiting.value) {
+    if (waiting.value || display.value === '错误') {
       display.value = '.'
       waiting.value = false
     } else if (!display.value.includes('.')) {
