@@ -55,6 +55,7 @@ import { ref, onMounted, onUnmounted } from 'vue'
 const display = ref('')
 const previous = ref(null)
 const operator = ref(null)
+const memory = ref(null)
 
 let displayEl = null
 let keysEl = null
@@ -79,6 +80,8 @@ function onKeyClick(e) {
     if (display.value === '') {
       display.value = '0'
     }
+  } else if (text === 'MS') {
+    memory.value = Number(display.value) || 0
   } else {
     return
   }

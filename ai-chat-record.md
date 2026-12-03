@@ -158,3 +158,26 @@ template、css 不变，增量修改 script。
 C、CE、数字、小数点功能不受破坏（仅新增 ⌫ 分支，其余分支不变）✓
 template、css 未改动 ✓
 【step7 退格删除完成】
+
+
+任务8：
+template、css 不变，增量修改 script。
+只新增 MS：把当前显示屏的值存入内存变量。
+MC、MR、M+、M- 暂时不实现。
+
+【自检】
+自检清单：
+1. 点击 MS，内存变量正确记录当前数值；
+2. 界面显示不变；
+3. 之前所有输入、清除功能正常；
+4. template、css 未改动。
+自检全部通过后，输出：【step8 MS 内存保存完成】
+
+任务8输出：
+自检清单：
+
+点击 MS 正确记录当前数值（memory.value = Number(display.value) || 0）✓
+界面显示不变（MS 分支只写 memory，不改 display）✓
+之前所有输入、清除功能正常（其余分支未改动）✓
+template、css 未改动 ✓
+【step8 MS 内存保存完成】
