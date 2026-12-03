@@ -53,6 +53,9 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 
 const display = ref('')
+const previous = ref(null)
+const operator = ref(null)
+
 let displayEl = null
 let keysEl = null
 
@@ -66,6 +69,10 @@ function onKeyClick(e) {
   } else if (text === '.' && !display.value.includes('.')) {
     display.value += '.'
   } else if (text === 'C') {
+    display.value = '0'
+    previous.value = null
+    operator.value = null
+  } else if (text === 'CE') {
     display.value = '0'
   } else {
     return
