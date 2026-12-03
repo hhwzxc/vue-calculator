@@ -56,6 +56,7 @@ const display = ref('')
 const previous = ref(null)
 const operator = ref(null)
 const memory = ref(null)
+const waiting = ref(false)
 
 let displayEl = null
 let keysEl = null
@@ -66,13 +67,24 @@ function onKeyClick(e) {
   const text = target.textContent.trim()
 
   if (/^[0-9]$/.test(text)) {
-    display.value = display.value === '0' ? text : display.value + text
-  } else if (text === '.' && !display.value.includes('.')) {
-    display.value += '.'
+    if (waiting.value) {
+      display.value = text
+      waiting.value = false
+    } else {
+      display.value = display.value === '0' ? text : display.value + text
+    }
+  } else if (text === '.') {
+    if (waiting.value) {
+      display.value = '.'
+      waiting.value = false
+    } else if (!display.value.includes('.')) {
+      display.value += '.'
+    }
   } else if (text === 'C') {
     display.value = '0'
     previous.value = null
     operator.value = null
+    waiting.value = false
   } else if (text === 'CE') {
     display.value = '0'
   } else if (text === '⌫') {
@@ -90,6 +102,10 @@ function onKeyClick(e) {
     memory.value = (memory.value ?? 0) + (Number(display.value) || 0)
   } else if (text === 'M-') {
     memory.value = (memory.value ?? 0) - (Number(display.value) || 0)
+  } else if (['+', '−', '×', '÷'].includes(text)) {
+    previous.value = Number(display.value) || 0
+    operator.value = text
+    waiting.value = true
   } else {
     return
   }
