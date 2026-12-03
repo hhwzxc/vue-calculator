@@ -60,8 +60,15 @@ function onKeyClick(e) {
   const target = e.target
   if (!target || target.tagName !== 'BUTTON') return
   const text = target.textContent.trim()
-  if (!/^[0-9]$/.test(text)) return
-  display.value += text
+
+  if (/^[0-9]$/.test(text)) {
+    display.value += text
+  } else if (text === '.' && !display.value.includes('.')) {
+    display.value += '.'
+  } else {
+    return
+  }
+
   if (displayEl) displayEl.textContent = display.value
 }
 
