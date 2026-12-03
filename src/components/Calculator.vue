@@ -1,0 +1,103 @@
+<template>
+  <div class="calculator">
+    <div class="display"></div>
+    <div class="keys">
+      <div class="memory-row">
+        <button>MC</button>
+        <button>MR</button>
+        <button>M+</button>
+        <button>M-</button>
+        <button>MS</button>
+      </div>
+      <div class="key-row">
+        <button>%</button>
+        <button>CE</button>
+        <button>C</button>
+        <button>⌫</button>
+      </div>
+      <div class="key-row">
+        <button>1/x</button>
+        <button>x²</button>
+        <button>²√x</button>
+        <button>÷</button>
+      </div>
+      <div class="key-row">
+        <button>7</button>
+        <button>8</button>
+        <button>9</button>
+        <button>×</button>
+      </div>
+      <div class="key-row">
+        <button>4</button>
+        <button>5</button>
+        <button>6</button>
+        <button>−</button>
+      </div>
+      <div class="key-row">
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>+</button>
+      </div>
+      <div class="key-row">
+        <button>+/-</button>
+        <button>0</button>
+        <button>.</button>
+        <button>=</button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref, onMounted, onUnmounted } from 'vue'
+
+const display = ref('')
+let displayEl = null
+let keysEl = null
+
+function onKeyClick(e) {
+  const target = e.target
+  if (!target || target.tagName !== 'BUTTON') return
+  const text = target.textContent.trim()
+  if (!/^[0-9]$/.test(text)) return
+  display.value += text
+  if (displayEl) displayEl.textContent = display.value
+}
+
+onMounted(() => {
+  displayEl = document.querySelector('.display')
+  keysEl = document.querySelector('.keys')
+  if (keysEl) keysEl.addEventListener('click', onKeyClick)
+})
+
+onUnmounted(() => {
+  if (keysEl) keysEl.removeEventListener('click', onKeyClick)
+})
+</script>
+
+<style scoped>
+.calculator {
+  display: flex;
+  flex-direction: column;
+}
+
+.display {
+  min-height: 60px;
+}
+
+.keys {
+  display: flex;
+  flex-direction: column;
+}
+
+.memory-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.key-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+</style>
