@@ -86,6 +86,8 @@ function onKeyClick(e) {
     display.value = String(memory.value ?? 0)
   } else if (text === 'MC') {
     memory.value = null
+  } else if (text === 'M+') {
+    memory.value = (memory.value ?? 0) + (Number(display.value) || 0)
   } else {
     return
   }
