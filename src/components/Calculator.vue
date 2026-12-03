@@ -108,6 +108,8 @@ function onKeyClick(e) {
     } else if (display.value !== '0' && display.value !== '') {
       display.value = '-' + display.value
     }
+  } else if (text === '%') {
+    display.value = String((Number(display.value) || 0) / 100)
   } else if (['+', '−', '×', '÷'].includes(text)) {
     previous.value = Number(display.value) || 0
     operator.value = text
