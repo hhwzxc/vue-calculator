@@ -88,6 +88,8 @@ function onKeyClick(e) {
     memory.value = null
   } else if (text === 'M+') {
     memory.value = (memory.value ?? 0) + (Number(display.value) || 0)
+  } else if (text === 'M-') {
+    memory.value = (memory.value ?? 0) - (Number(display.value) || 0)
   } else {
     return
   }
