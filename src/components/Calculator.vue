@@ -106,6 +106,30 @@ function onKeyClick(e) {
     previous.value = Number(display.value) || 0
     operator.value = text
     waiting.value = true
+  } else if (text === '=') {
+    if (operator.value !== null) {
+      const a = previous.value
+      const b = Number(display.value) || 0
+      let result
+      switch (operator.value) {
+        case '+':
+          result = a + b
+          break
+        case '−':
+          result = a - b
+          break
+        case '×':
+          result = a * b
+          break
+        case '÷':
+          result = a / b
+          break
+      }
+      display.value = isFinite(result) ? String(Math.round(result * 1e10) / 1e10) : 'Error'
+      previous.value = null
+      operator.value = null
+      waiting.value = true
+    }
   } else {
     return
   }
