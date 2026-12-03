@@ -116,7 +116,8 @@ function onKeyClick(e) {
   } else if (text === 'x²') {
     display.value = String(Math.round((Number(display.value) ** 2) * 1e10) / 1e10)
   } else if (text === '²√x') {
-    display.value = String(Math.round(Math.sqrt(Number(display.value)) * 1e10) / 1e10)
+    const n = Number(display.value)
+    display.value = n < 0 ? '错误' : String(Math.round(Math.sqrt(n) * 1e10) / 1e10)
   } else if (['+', '−', '×', '÷'].includes(text)) {
     previous.value = Number(display.value) || 0
     operator.value = text
