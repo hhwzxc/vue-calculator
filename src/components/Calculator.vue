@@ -112,6 +112,8 @@ function onKeyClick(e) {
     display.value = String((Number(display.value) || 0) / 100)
   } else if (text === '1/x') {
     display.value = String(Math.round((1 / Number(display.value)) * 1e10) / 1e10)
+  } else if (text === 'x²') {
+    display.value = String(Math.round((Number(display.value) ** 2) * 1e10) / 1e10)
   } else if (['+', '−', '×', '÷'].includes(text)) {
     previous.value = Number(display.value) || 0
     operator.value = text
