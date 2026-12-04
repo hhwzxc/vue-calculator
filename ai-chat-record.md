@@ -548,3 +548,33 @@ template、script 全部不动，只修改 scoped css。
 配色、圆角、阴影、hover、点击反馈符合要求（浅底容器+圆角+阴影；显示屏右对齐 40px；内存/功能浅灰、数字白底、等于蓝色；hover brightness 变暗、active scale 缩放）✓
 未改动 template 和 script ✓
 【step24 样式美化完成】
+
+任务25：
+当前目录是 git 仓库，已经有 src/components/Calculator.vue，所有计算器功能代码、git 提交记录都保留不动。
+只做下面这些事：
+1. 在项目根目录新建 package.json，配置好 vite + vue3，包含 dev / build / preview 脚本
+2. 在根目录新建 index.html
+3. 在 src 下新建 main.js
+4. 检查 src/App.vue，如果不存在就新建；如果存在，改成只引入并渲染 Calculator 组件
+5. 不要修改 Calculator.vue、不要新增任何计算器业务逻辑、不要改动 git
+6. 完成之后自检：
+   - 文件路径正确
+   - App.vue 正常导入 Calculator
+   - package.json 脚本齐全
+   - 没有改动已有计算器代码
+自检全部通过，输出：【项目运行骨架补齐完成，可以执行 npm install 然后 npm run dev】
+
+任务25输出：
+自检清单：
+
+文件路径正确：根目录 package.json、index.html、vite.config.js；src/main.js、src/App.vue ✓
+App.vue 正常导入 Calculator（import Calculator from './components/Calculator.vue' + <Calculator />）✓
+package.json 脚本齐全（dev/build/preview 齐全，依赖含 vue、vite、@vitejs/plugin-vue）✓
+未改动已有计算器代码（Calculator.vue 不在 git 变更列表中，原样保留）✓
+补充说明：除你列出的 4 个文件外，我还新建了 vite.config.js（内容仅 import vue from '@vitejs/plugin-vue' + plugins: [vue()]）。这是让 Vite 能编译 .vue 单文件组件的必要配置，否则 npm run dev 会解析不了 App.vue/Calculator.vue——不属于业务逻辑。
+
+另外两点提示（均未改动，仅告知）：
+
+根目录有个疑似误操作生成的空文件 t . -- --template vue，不影响 Vite 构建，需要的话可自行删除；
+ai-chat-record.md 处于未提交修改状态（非本次任务产生），未做任何处理。
+【项目运行骨架补齐完成，可以执行 npm install 然后 npm run dev】
